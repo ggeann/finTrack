@@ -126,6 +126,25 @@ class FinanceWorkflowTest extends TestCase
         $this->assertDatabaseHas('categories', ['id' => $category->id]);
     }
 
+    public function test_users_can_manage_their_own_categories_but_not_shared_defaults(): void
+    {
+        $user = User::factory()->create();
+        $sharedCategory = Category::create(['name' => 'Default', 'type' => 'expense']);
+        $this->actingAs($user);
+
+        $this->post(route('categories.store'), ['name' => 'Hobi', 'type' => 'expense'])
+            ->assertRedirect(route('categories.index'));
+        $personalCategory = Category::where('user_id', $user->id)->where('name', 'Hobi')->firstOrFail();
+
+        $this->put(route('categories.update', $personalCategory), ['name' => 'Hobi dan rekreasi', 'type' => 'expense'])
+            ->assertRedirect(route('categories.index'));
+        $this->delete(route('categories.destroy', $personalCategory))->assertRedirect(route('categories.index'));
+        $this->put(route('categories.update', $sharedCategory), ['name' => 'Diubah', 'type' => 'income'])->assertForbidden();
+
+        $this->assertDatabaseMissing('categories', ['id' => $personalCategory->id]);
+        $this->assertDatabaseHas('categories', ['id' => $sharedCategory->id, 'name' => 'Default']);
+    }
+
     public function test_admin_can_view_user_list_and_statistics(): void
     {
         $admin = User::factory()->create(['role' => 'admin']);
