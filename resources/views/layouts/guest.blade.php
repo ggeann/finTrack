@@ -6,7 +6,7 @@
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
         <title>{{ config('app.name', 'finTracker') }}</title>
-        <link rel="icon" type="image/png" href="{{ asset('finLogo.png') }}">
+        <link rel="icon" type="image/webp" href="{{ asset('finLogoK.webp') }}">
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
