@@ -1,58 +1,117 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# finTracker
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+finTracker adalah aplikasi web untuk mencatat pemasukan dan pengeluaran pribadi. Pengguna dapat mengelola transaksi dan kategori, melihat saldo bulanan, serta memahami pengeluaran lewat grafik per kategori. Admin dapat mengelola kategori bawaan dan melihat statistik aplikasi.
 
-## About Laravel
+> Project COMP6821001 Web Programming — kelompok 3–5 orang.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fitur
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- Daftar akun, login, logout, dan profil pengguna.
+- Role `user` dan `admin`.
+- CRUD transaksi dengan validasi, filter bulan/tahun/kategori/tipe, pencarian deskripsi, dan pagination.
+- CRUD kategori pribadi; admin dapat membuat dan mengelola kategori bawaan bersama.
+- Dashboard berisi pemasukan, pengeluaran, saldo bulan ini, transaksi terbaru, dan grafik pengeluaran per kategori.
+- Halaman admin untuk melihat pengguna dan statistik transaksi/kategori.
+- Pembatasan akses agar pengguna hanya melihat dan mengubah transaksi miliknya.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Teknologi
 
-## Learning Laravel
+- **Laravel Framework 13.48.0** dan PHP 8.3 atau lebih baru.
+- Laravel Breeze 2.4.3, Blade, dan Tailwind CSS.
+- MySQL atau MariaDB.
+- Chart.js untuk grafik.
+- PHPUnit 12.5.50 untuk automated test.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Menjalankan secara lokal
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 1. Siapkan project
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+Pastikan PHP 8.3+, Composer, Node.js/npm, Git, dan MySQL/MariaDB sudah terpasang. Clone repo dan pasang dependency:
 
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```powershell
+git clone https://github.com/ggeann/finTrack.git
+cd finTrack
+composer install
+npm.cmd install
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Pada setup baru, buat file `.env` dari contoh lalu buat application key. Jangan menimpa `.env` yang sudah berisi konfigurasi lokal.
 
-## Contributing
+```powershell
+Copy-Item .env.example .env
+php artisan key:generate
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 2. Siapkan database
 
-## Code of Conduct
+Buat database kosong bernama `finance_tracker` lewat phpMyAdmin atau MySQL. Atur koneksi di `.env` sesuai instalasi MySQL-mu. Nilai lokal bawaan:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=finance_tracker
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-## Security Vulnerabilities
+Jalankan migrasi dan kategori bawaan:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```powershell
+php artisan migrate --seed
+```
 
-## License
+Seeder tidak membuat akun atau transaksi demo. Hindari `php artisan migrate:fresh` jika database berisi data karena perintah itu menghapus tabel beserta isinya.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### 3. Build dan jalankan
+
+```powershell
+npm.cmd run build
+php artisan serve
+```
+
+Buka [http://127.0.0.1:8000](http://127.0.0.1:8000). Biarkan terminal Laravel tetap berjalan selama menggunakan aplikasi. Di PowerShell, gunakan `npm.cmd` jika perintah `npm` diblokir oleh execution policy.
+
+## Cara menggunakan
+
+1. Pada halaman login, pilih **Daftar sekarang**, isi nama/email/password, lalu daftar. Akun baru otomatis menjadi `user` dan langsung login.
+2. Dari dashboard, pilih **Catat transaksi** atau buka **Transaksi** untuk menambah pemasukan/pengeluaran.
+3. Gunakan filter dan pencarian di halaman Transaksi untuk menemukan catatan. Pilih Edit atau Hapus untuk mengelola transaksi.
+4. Buka **Kategori** untuk membuat kategori pribadi. Kategori bawaan bersama dapat dikelola admin; kategori yang sudah dipakai transaksi tidak dapat dihapus.
+5. Dashboard menampilkan total bulanan, saldo, transaksi terbaru, dan grafik pengeluaran per kategori.
+
+### Membuat admin pertama
+
+Daftarkan akun biasa terlebih dahulu, lalu jalankan perintah ini dari terminal project dengan email akun tersebut:
+
+```powershell
+php artisan app:promote-admin email@kamu.com
+```
+
+Perintah hanya mempromosikan akun yang sudah terdaftar. Tidak ada kredensial admin demo di source code atau seeder.
+
+## Database
+
+Tabel utama:
+
+- `users`: akun dan role.
+- `categories`: kategori `income`/`expense`; `user_id` kosong menandakan kategori bawaan untuk semua pengguna.
+- `transactions`: pemilik, kategori, jumlah, deskripsi opsional, dan tanggal.
+
+Tipe transaksi mengikuti tipe kategori. Transaksi terhubung ke pengguna pemiliknya; kategori yang masih digunakan dilindungi dari penghapusan.
+
+## Testing
+
+Jalankan test suite dengan:
+
+```powershell
+php artisan test
+```
+
+Test suite menggunakan SQLite in-memory, jadi ekstensi PHP `pdo_sqlite` harus aktif untuk testing. Database aplikasi tetap MySQL/MariaDB. Selenium belum digunakan; pengujian browser otomatis baru diperlukan bila disyaratkan dosen.
+
+## Hosting
+
+GitHub menyimpan source code, tetapi GitHub Pages tidak menjalankan PHP/Laravel. Untuk meng-online-kan aplikasi, gunakan hosting yang mendukung PHP 8.3+, MySQL/MariaDB, dan document root ke folder `public/`. Atur `.env` production melalui panel/secret store hosting, jangan commit file tersebut, jalankan migrasi, lalu uji signup, transaksi, dashboard, dan halaman admin.
+
+Lihat [instructions.MD](instructions.MD) untuk panduan setup dan hosting yang lebih lengkap.
