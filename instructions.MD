@@ -1,7 +1,7 @@
 # finTracker — Panduan Project
 
-Mata kuliah: COMP6821001 Web Programming  
-Kelompok: 3–5 orang  
+Mata kuliah: COMP6821001 Web Programming
+Kelompok: 3–5 orang
 Repository: https://github.com/ggeann/finTrack
 
 ## Ringkasan
