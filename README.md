@@ -108,7 +108,16 @@ Jalankan test suite dengan:
 php artisan test
 ```
 
-Test suite menggunakan SQLite in-memory, jadi ekstensi PHP `pdo_sqlite` harus aktif untuk testing. Database aplikasi tetap MySQL/MariaDB. Selenium belum digunakan; pengujian browser otomatis baru diperlukan bila disyaratkan dosen.
+Test suite PHPUnit menggunakan SQLite in-memory, jadi ekstensi PHP `pdo_sqlite` harus aktif untuk testing. Database aplikasi tetap MySQL/MariaDB.
+
+Jalankan 100 skenario browser Selenium yang berbeda dengan Chrome:
+
+```powershell
+npm install
+npm.cmd run test:selenium
+```
+
+Tes mencakup navigasi, pencatatan/pencarian/filter transaksi, serta tambah/ubah/hapus transaksi dan kategori. Suite menjalankan Laravel pada SQLite sementara di folder temp sistem dan tidak menyentuh database aplikasi. Chrome dan ekstensi SQLite PHP harus tersedia. Selenium Manager mengunduh ChromeDriver yang cocok saat pertama kali dijalankan.
 
 ## Hosting
 
